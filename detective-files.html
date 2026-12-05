@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Detective Files - 50 Cases</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    background:#080c12;
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+header{
+    background:#111923;
+    border-bottom:3px solid #d4af37;
+    padding:22px;
+    text-align:center;
+}
+
+header h1{
+    margin:0;
+    color:#d4af37;
+}
+
+.container{
+    width:94%;
+    max-width:1150px;
+    margin:25px auto;
+}
+
+.card{
+    background:#141d28;
+    border:1px solid #344253;
+    border-radius:12px;
+    padding:20px;
+    margin-bottom:20px;
+}
+
+h2,h3{
+    color:#d4af37;
+}
+
+button{
+    background:#354353;
+    color:white;
+    border:0;
+    border-radius:8px;
+    padding:11px 15px;
+    margin:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#d4af37;
+    color:#000;
+}
+
+button:disabled{
+    opacity:.35;
+    cursor:not-allowed;
+}
+
+.gold{
+    background:#d4af37;
+    color:#000;
+}
+
+.center{
+    text-align:center;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.case-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:9px;
+}
+
+.case-button{
+    min-height:58px;
+}
+
+.locked{
+    opacity:.3;
+}
+
+/* VIDEO */
+
+.video{
+    height:430px;
+    position:relative;
+    overflow:hidden;
+    border:3px solid #697586;
+    border-radius:12px;
+    background:linear-gradient(
+        #364352 0 60%,
+        #20262d 60% 100%
+    );
+}
+
+.video.bw{
+    filter:grayscale(1);
+}
+
+.floor{
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:40%;
+    background:
+    repeating-linear-gradient(
+        90deg,
+        #222 0 80px,
+        #2c2c2c 80px 160px
+    );
+}
+
+.window{
+    position:absolute;
+    left:9%;
+    top:14%;
+    width:170px;
+    height:120px;
+    background:#111821;
+    border:7px solid #596575;
+}
+
+.desk{
+    position:absolute;
+    right:10%;
+    bottom:38%;
+    width:280px;
+    height:55px;
+    background:#684a31;
+}
+
+.camera{
+    position:absolute;
+    top:14px;
+    left:14px;
+    font-family:monospace;
+    z-index:20;
+}
+
+.recording{
+    position:absolute;
+    top:14px;
+    right:14px;
+    color:#ff4545;
+    font-family:monospace;
+    z-index:20;
+}
+
+.victim{
+    position:absolute;
+    left:40%;
+    bottom:20%;
+    width:70px;
+    height:170px;
+    z-index:6;
+}
+
+.victimHead{
+    width:48px;
+    height:48px;
+    margin:auto;
+    border-radius:50%;
+    background:#c99072;
+    border:3px solid #111;
+}
+
+.victimHair{
+    position:absolute;
+    top:-2px;
+    left:10px;
+    width:50px;
+    height:25px;
+    border-radius:50%;
+    background:#211813;
+}
+
+.victimBody{
+    width:60px;
+    height:110px;
+    margin:4px auto;
+    border-radius:14px 14px 4px 4px;
+    background:#3c5870;
+}
+
+.victimLabel{
+    position:absolute;
+    top:-35px;
+    left:-35px;
+    width:140px;
+    text-align:center;
+    font-weight:bold;
+}
+
+.culprit{
+    position:absolute;
+    left:-100px;
+    bottom:20%;
+    width:65px;
+    height:165px;
+    opacity:0;
+    z-index:7;
+}
+
+.culpritHead{
+    width:50px;
+    height:50px;
+    margin:auto;
+    background:#050505;
+    border-radius:50%;
+}
+
+.culpritBody{
+    width:65px;
+    height:110px;
+    background:#050505;
+    border-radius:15px 15px 5px 5px;
+}
+
+.playing .victim{
+    animation:victimMove 18s linear forwards;
+}
+
+.playing .culprit{
+    animation:culpritMove 18s linear forwards;
+}
+
+@keyframes victimMove{
+    0%{left:10%;opacity:0}
+    12%{left:40%;opacity:1}
+    58%{left:40%;opacity:1}
+    78%{left:44%;opacity:.4}
+    100%{left:45%;opacity:0}
+}
+
+@keyframes culpritMove{
+    0%,40%{left:-100px;opacity:0}
+    48%{left:67%;opacity:.85}
+    64%{left:67%;opacity:.85}
+    83%{left:90%;opacity:.4}
+    100%{left:110%;opacity:0}
+}
+
+.caption{
+    position:absolute;
+    left:15px;
+    right:15px;
+    bottom:20px;
+    text-align:center;
+    font-size:19px;
+    font-weight:bold;
+    text-shadow:0 2px 6px #000;
+    z-index:30;
+}
+
+/* SCENE */
+
+.scene{
+    height:330px;
+    position:relative;
+    overflow:hidden;
+    border:2px solid #566475;
+    border-radius:10px;
+    background:linear-gradient(#303b48,#171c22);
+}
+
+.clue{
+    position:absolute;
+    padding:13px;
+    background:#202a36;
+    border:2px solid #657486;
+    border-radius:8px;
+    cursor:pointer;
+    text-align:center;
+}
+
+.clue:hover{
+    border-color:#d4af37;
+}
+
+.c1{left:7%;top:18%}
+.c2{left:40%;bottom:9%}
+.c3{right:7%;top:18%}
+.c4{left:43%;top:13%}
+.c5{right:27%;bottom:11%}
+.c6{left:10%;bottom:9%}
+
+/* SUSPECTS */
+
+.suspects{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.suspect{
+    background:#1c2632;
+    border:1px solid #3d4b5b;
+    border-radius:10px;
+    padding:15px;
+}
+
+.suspectTop{
+    display:flex;
+    gap:12px;
+    align-items:center;
+}
+
+.avatar{
+    width:68px;
+    height:68px;
+    border-radius:50%;
+    background:#536477;
+    position:relative;
+    overflow:hidden;
+    flex-shrink:0;
+}
+
+.avatarHead{
+    position:absolute;
+    width:38px;
+    height:42px;
+    left:15px;
+    top:14px;
+    border-radius:50%;
+    background:#c99072;
+}
+
+.avatarHair{
+    position:absolute;
+    width:46px;
+    height:23px;
+    left:11px;
+    top:7px;
+    border-radius:50%;
+    background:#241914;
+}
+
+.avatarBody{
+    position:absolute;
+    width:60px;
+    height:37px;
+    left:4px;
+    bottom:-3px;
+    border-radius:25px 25px 0 0;
+    background:#3c5870;
+}
+
+.small{
+    color:#aab4c0;
+    font-size:14px;
+}
+
+.message{
+    background:#0d141d;
+    padding:15px;
+    border-radius:8px;
+    margin-top:15px;
+}
+
+.evidence{
+    background:#1d2935;
+    border-left:4px solid #d4af37;
+    padding:10px;
+    margin:8px 0;
+}
+
+.success{
+    background:#123d27;
+    border:2px solid #43c778;
+    padding:15px;
+    border-radius:8px;
+}
+
+.failure{
+    background:#431b1b;
+    border:2px solid #d9534f;
+    padding:15px;
+    border-radius:8px;
+}
+
+.status{
+    color:#d4af37;
+    font-weight:bold;
+}
+
+@media(max-width:700px){
+
+    .case-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .video{
+        height:340px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🕵️ DETECTIVE FILES</h1>
+<p>50 CASES • WATCH • LISTEN • INVESTIGATE • SOLVE</p>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+
+<div id="home">
+
+<div class="card center">
+
+<h2>📁 CASE FILES</h2>
+
+<p>
+Solve all 50 cases. Every case has different suspects,
+motives and crime-scene narration.
+</p>
+
+<p id="progressText" class="status"></p>
+
+<div id="caseGrid" class="case-grid"></div>
+
+<br>
+
+<button class="gold" onclick="continueGame()">
+▶ CONTINUE
+</button>
+
+<button onclick="resetGame()">
+🔄 RESET
+</button>
+
+</div>
+
+</div>
+
+
+<!-- GAME -->
+
+<div id="game" class="hidden">
+
+<div class="card">
+
+<h2 id="caseTitle"></h2>
+
+<p>
+<b>Crime:</b>
+<span id="crime"></span>
+</p>
+
+<p>
+<b>Victim:</b>
+<span id="victim"></span>
+</p>
+
+<p>
+<b>Location:</b>
+<span id="location"></span>
+</p>
+
+<p id="story"></p>
+
+</div>
+
+
+<!-- VIDEO -->
+
+<div class="card">
+
+<h2>🎬 Crime-Scene Footage</h2>
+
+<p class="small">
+The culprit is never identified in the footage.
+Listen carefully to the timeline.
+</p>
+
+<div id="video" class="video">
+
+<div class="floor"></div>
+<div class="window"></div>
+<div class="desk"></div>
+
+<div class="camera">
+CAM 04 • INCIDENT FOOTAGE
+</div>
+
+<div class="recording">
+● REC
+</div>
+
+<div class="victim">
+
+<div class="victimLabel">
+VICTIM
+</div>
+
+<div class="victimHair"></div>
+<div class="victimHead"></div>
+<div class="victimBody"></div>
+
+</div>
+
+<div class="culprit">
+
+<div class="culpritHead"></div>
+<div class="culpritBody"></div>
+
+</div>
+
+<div id="caption" class="caption">
+PRESS PLAY TO BEGIN
+</div>
+
+</div>
+
+<div class="center">
+
+<button
+id="playButton"
+class="gold"
+onclick="playVideo()">
+▶ PLAY FOOTAGE
+</button>
+
+<button onclick="replayVideo()">
+🔁 REPLAY
+</button>
+
+<button onclick="skipVideo()">
+⏭ SKIP VIDEO
+</button>
+
+<button
+id="muteButton"
+onclick="toggleMute()">
+🔊 SOUND ON
+</button>
+
+<button onclick="stopNarration()">
+⏹ STOP
+</button>
+
+</div>
+
+<p id="voiceStatus" class="small center">
+🔊 Ready
+</p>
+
+</div>
+
+
+<!-- INVESTIGATION -->
+
+<div id="investigation" class="hidden">
+
+<div class="card">
+
+<h2>🔎 Investigate the Scene</h2>
+
+<div class="scene">
+
+<div class="clue c1" onclick="inspect(0)">
+🪑<br>Chair
+</div>
+
+<div class="clue c2" onclick="inspect(1)">
+🔎<br>Floor
+</div>
+
+<div class="clue c3" onclick="inspect(2)">
+📁<br>Documents
+</div>
+
+<div class="clue c4" onclick="inspect(3)">
+🕰️<br>Clock
+</div>
+
+<div class="clue c5" onclick="inspect(4)">
+📱<br>Phone
+</div>
+
+<div class="clue c6" onclick="inspect(5)">
+🚪<br>Door
+</div>
+
+</div>
+
+<div id="sceneMessage" class="message">
+Search the scene for evidence.
+</div>
+
+</div>
+
+
+<!-- SUSPECTS -->
+
+<div class="card">
+
+<h2>👥 Suspects</h2>
+
+<div id="suspects" class="suspects"></div>
+
+<div id="interrogation" class="message">
+Choose a suspect to interrogate.
+</div>
+
+</div>
+
+
+<!-- NOTEBOOK -->
+
+<div class="card">
+
+<h2>📓 Evidence Notebook</h2>
+
+<div id="notebook">
+No evidence collected.
+</div>
+
+</div>
+
+
+<!-- ACCUSATION -->
+
+<div class="card">
+
+<h2>⚖️ Make Your Accusation</h2>
+
+<p class="small">
+There is no single obvious motive. Study all of the evidence before accusing someone.
+</p>
+
+<div id="accusations" class="center"></div>
+
+<div id="result"></div>
+
+</div>
+
+
+<div class="card center">
+
+<button onclick="goHome()">
+📁 BACK TO CASE FILES
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   GAME DATA
+===================================================== */
+
+const crimes=[
+"Murder",
+"Theft",
+"Kidnapping",
+"Robbery",
+"Arson",
+"Poisoning",
+"Blackmail",
+"Fraud",
+"Sabotage",
+"Diamond Theft"
+];
+
+const locations=[
+"City Museum",
+"Private Art Gallery",
+"Grand Hotel",
+"Downtown Bank",
+"Old Warehouse",
+"Executive Office",
+"Law Office",
+"Technology Company",
+"Research Facility",
+"Royal Jewelry House",
+"Riverside Hotel",
+"National Archive",
+"Train Station",
+"Luxury Hotel",
+"City Library",
+"Country Club",
+"News Station",
+"Investment Firm",
+"Power Station",
+"University",
+"Antique Store",
+"Airport",
+"Luxury Jewelry Store",
+"Factory",
+"Restaurant",
+"Government Office",
+"Insurance Company",
+"Airport Control Center",
+"Private Mansion",
+"Science Museum",
+"Parking Garage",
+"Private Vault",
+"Film Studio",
+"Private Club",
+"Television Studio",
+"Bank Headquarters",
+"Chemical Plant",
+"Opera House",
+"Royal Library",
+"Shopping Center",
+"Casino",
+"Art Storage Facility",
+"Private Hospital",
+"City Hall",
+"Real Estate Company",
+"Water Treatment Plant",
+"Private Theater",
+"Historic Mansion",
+"Office Tower",
+"Downtown Restaurant"
+];
+
+const victims=[
+"Arthur Bennett",
+"Clara Morgan",
+"Daniel Brooks",
+"Sarah Collins",
+"Michael Reed",
+"Laura Hayes",
+"Robert Grant",
+"Maria Stone",
+"James Turner",
+"Sophia Parker",
+"Thomas Blake",
+"Jessica Carter",
+"Andrew Foster",
+"Mia Turner",
+"Ryan Bennett",
+"Emma Lane",
+"Nathan Mitchell",
+"Olivia Dawson",
+"Victor Price",
+"Rachel Sullivan",
+"Ethan Hart",
+"Grace Mason",
+"Liam Rivers",
+"Chloe Ellis",
+"Daniel Warren",
+"Maya Knight",
+"Julian Bishop",
+"Avery Cooper",
+"Lucas Mercer",
+"Hannah Holloway",
+"Evan Porter",
+"Leah Finch",
+"Connor Rowe",
+"Ruby Keller",
+"Miles Vance",
+"Ella Hudson",
+"Owen Marlow",
+"Lucy Baxter",
+"Aaron Dalton",
+"Claire West",
+"Jack Prescott",
+"Sophie Lennox",
+"Noah Whitaker",
+"Amelia Sterling",
+"Henry Monroe",
+"Anna Abbott",
+"James Sinclair",
+"Victoria Griffin",
+"Samuel Caldwell",
+"Benjamin Nolan"
+];
+
+const firstNames=[
+"Emily","Marcus","Sarah","Daniel","Olivia",
+"Victor","Rachel","Thomas","Jessica","Andrew",
+"Mia","Ryan","Sophia","Nathan","Grace",
+"Ethan","Chloe","Dylan","Avery","Liam",
+"Nora","Caleb","Isla","Julian","Maya",
+"Adrian","Zoe","Lucas","Hannah","Evan",
+"Leah","Connor","Ruby","Miles","Ella",
+"Owen","Lucy","Aaron","Claire","Jack",
+"Sophie","Noah","Emma","Cole","Amelia",
+"Luke","Madeline","Henry","Anna","James"
+];
+
+const lastNames=[
+"Brooks","Reed","Collins","Hayes","Grant",
+"Stone","Morgan","Blake","Carter","Foster",
+"Turner","Bennett","Lane","Parker","Mitchell",
+"Dawson","Price","Sullivan","Hart","Mason",
+"Rivers","Ellis","Warren","Knight","Bishop",
+"Cooper","Mercer","Holloway","Porter","Finch",
+"Rowe","Keller","Vance","Hudson","Marlow",
+"Baxter","Dalton","West","Prescott","Lennox",
+"Whitaker","Sterling","Monroe","Abbott","Sinclair",
+"Griffin","Caldwell","Hayward","Nolan","Everett"
+];
+
+const jobs=[
+"Security Guard",
+"Journalist",
+"Accountant",
+"Engineer",
+"Manager",
+"Teacher",
+"Technician",
+"Curator",
+"Driver",
+"Attorney",
+"Designer",
+"Researcher",
+"Chef",
+"Consultant",
+"Mechanic",
+"Photographer",
+"Archivist",
+"Electrician",
+"Analyst",
+"Developer"
+];
+
+
+/* =====================================================
+   DIFFERENT MOTIVES
+   Every suspect in a case receives a different one.
+   ===================================================== */
+
+const motives=[
+"Money",
+"Revenge",
+"Jealousy",
+"Blackmail",
+"Debt",
+"Career pressure",
+"Competition",
+"Protecting someone",
+"A hidden secret",
+"Fear",
+"Personal disagreement",
+"Family conflict",
+"Professional rivalry",
+"Loss of trust",
+"Ambition",
+"Embarrassment",
+"An old argument",
+"Pressure from another person",
+"A broken promise",
+"Desire for control"
+];
+
+
+/* =====================================================
+   DIFFERENT ALIBIS
+   ===================================================== */
+
+const alibis=[
+"I was in the lobby when the incident happened.",
+"I was working in another room.",
+"I was outside making a phone call.",
+"I was checking equipment nearby.",
+"I was reviewing paperwork at my desk.",
+"I was speaking with another employee.",
+"I was getting something from the storage area.",
+"I was walking through the main corridor.",
+"I was finishing a task in another department.",
+"I was waiting for a scheduled meeting.",
+"I was using the staff entrance.",
+"I was looking for a missing document.",
+"I was helping another employee.",
+"I was checking the security system.",
+"I was taking a short break."
+];
+
+
+/* =====================================================
+   INTERROGATION STATEMENTS
+
+   IMPORTANT:
+   NONE OF THESE SAY "CONTRADICTION."
+
+   Every suspect gets a different statement.
+   Some sound nervous.
+   Some sound confident.
+   Some sound annoyed.
+   Some sound helpful.
+   None directly reveals the culprit.
+===================================================== */
+
+const interrogationStatements=[
+"I remember being nearby, but I was focused on finishing my own work.",
+"I heard some noise earlier, but I assumed it was part of the normal activity.",
+"I did not notice anything unusual until people started asking questions.",
+"I was distracted by a phone call and was not paying much attention to the room.",
+"I remember seeing people moving around, but I cannot say exactly who they were.",
+"I was in a hurry at the time, so I did not stop to investigate anything.",
+"I noticed the area was unusually quiet, but I thought nothing of it.",
+"I was concentrating on my work and did not realize there was a problem.",
+"I remember checking the time before leaving the area.",
+"I saw someone in the distance, but I could not make out their face.",
+"I was annoyed about something unrelated and mostly kept to myself.",
+"I thought the security system was already being monitored.",
+"I remember the victim being there earlier, but I did not speak with them.",
+"I was expecting to leave soon, so I was gathering my things.",
+"I heard a door close, but I assumed another employee had used it.",
+"I noticed a light change, but I did not know what caused it.",
+"I was dealing with my own problem and did not pay attention to anyone else.",
+"I remember the hallway being busy earlier in the evening.",
+"I was surprised when I learned something had happened.",
+"I can tell you what I remember, but some of the events happened very quickly."
+];
+
+
+/* =====================================================
+   EVIDENCE
+===================================================== */
+
+const evidence=[
+"A fresh mark suggests something was moved.",
+"A shoe print was found near the scene.",
+"A timestamp does not match the first report.",
+"The wall clock is two minutes slow.",
+"A deleted message was found on the phone.",
+"The door has a fresh mark near the lock.",
+"A small object was found underneath the furniture.",
+"The security light recorded an unexpected activation.",
+"A document appears to have been handled recently.",
+"A camera angle leaves part of the hallway unseen.",
+"A faint fingerprint was found on a nearby surface.",
+"A piece of material was discovered near the doorway."
+];
+
+
+/* =====================================================
+   SAVE SYSTEM
+===================================================== */
+
+let saveData=null;
+
+try{
+
+    saveData=JSON.parse(
+        localStorage.getItem("detectiveSave")
+    );
+
+}catch(error){
+
+    saveData=null;
+
+}
+
+if(!saveData){
+
+    saveData={
+        unlocked:1,
+        current:1,
+        solved:[]
+    };
+
+}
+
+let currentCase=1;
+let currentData=null;
+let evidenceFound=[];
+let muted=false;
+let narrationRunning=false;
+let narrationIndex=0;
+
+
+/* =====================================================
+   CREATE CASE
+===================================================== */
+
+function createCase(number){
+
+    const crime=
+        crimes[(number-1)%crimes.length];
+
+    const location=
+        locations[(number-1)%locations.length];
+
+    const victim=
+        victims[(number-1)%victims.length];
+
+    const hour=
+        6+(number%6);
+
+
+    /* Different video events */
+
+    const patterns=[
+
+        [
+            "checks a locked cabinet",
+            "hears a noise coming from the hallway",
+            "turns toward the sound",
+            "sees a shadow near the doorway",
+            "the room suddenly becomes silent"
+        ],
+
+        [
+            "receives an unexpected phone notification",
+            "walks toward another room",
+            "hears a door slowly open",
+            "someone moves outside the camera view",
+            "the victim disappears from the camera"
+        ],
+
+        [
+            "examines an important object",
+            "notices a security light turn red",
+            "leaves the object unattended",
+            "a dark figure approaches the area",
+            "the object is suddenly no longer visible"
+        ],
+
+        [
+            "hears footsteps",
+            "checks the corridor",
+            "watches the corridor light turn off",
+            "a shadow passes behind the victim",
+            "the camera catches only movement"
+        ],
+
+        [
+            "checks a computer screen",
+            "sees a warning appear",
+            "leaves the desk",
+            "someone approaches the computer",
+            "the screen suddenly goes dark"
+        ],
+
+        [
+            "receives a mysterious phone call",
+            "moves toward the exit",
+            "looks back at the hallway",
+            "a figure briefly appears",
+            "the victim is no longer visible"
+        ],
+
+        [
+            "opens a confidential file",
+            "notices that something is missing",
+            "hears a sound behind the door",
+            "a shadow enters the room",
+            "the confidential file is left unattended"
+        ],
+
+        [
+            "checks a valuable item",
+            "sees the security alarm flash",
+            "walks away from the display",
+            "a figure approaches the display",
+            "the display is suddenly empty"
+        ],
+
+        [
+            "checks a control panel",
+            "sees a warning light activate",
+            "steps away from the controls",
+            "a shadow reaches toward the panel",
+            "the equipment suddenly stops"
+        ],
+
+        [
+            "looks through a window",
+            "hears a phone begin ringing",
+            "turns away from the window",
+            "a shadow crosses the room",
+            "the camera view becomes unclear"
+        ]
+
+    ];
+
+    const pattern=
+        patterns[(number-1)%patterns.length];
+
+    const scenes=[];
+
+    scenes.push(
+        `${hour}:00 PM. ${victim} enters ${location}.`
+    );
+
+    for(let i=0;i<5;i++){
+
+        scenes.push(
+            `${hour}:${String(3+i*2).padStart(2,"0")} PM. ${victim} ${pattern[i]}.`
+        );
+
+    }
+
+
+    /* =================================================
+       MOTIVES
+
+       Five DIFFERENT motives for every case.
+       ================================================= */
+
+    const motiveStart=
+        (number*3+7)%motives.length;
+
+
+    /* =================================================
+       INTERROGATION
+
+       Five DIFFERENT statements.
+       ================================================= */
+
+    const statementStart=
+        (number*5+2)%interrogationStatements.length;
+
+
+    const suspects=[];
+
+
+    for(let i=0;i<5;i++){
+
+        const n=
+            number*7+i*11;
+
+
+        suspects.push({
+
+            name:
+                firstNames[
+                    n%firstNames.length
+                ]+
+                " "+
+                lastNames[
+                    Math.floor(n/firstNames.length)
+                    %lastNames.length
+                ],
+
+
+            job:
+                jobs[
+                    (number+i*3)%jobs.length
+                ],
+
+
+            /*
+             DIFFERENT MOTIVE
+            */
+
+            motive:
+                motives[
+                    (motiveStart+i)%motives.length
+                ],
+
+
+            /*
+             DIFFERENT ALIBI
+            */
+
+            alibi:
+                alibis[
+                    (number*2+i*3)%alibis.length
+                ],
+
+
+            /*
+             DIFFERENT INTERROGATION
+            */
+
+            statement:
+                interrogationStatements[
+                    (statementStart+i*2)
+                    %interrogationStatements.length
+                ]
+
+        });
+
+    }
+
+
+    /* =================================================
+       CULPRIT SELECTION
+
+       IMPORTANT:
+       This calculation does NOT use:
+       - motive
+       - alibi
+       - interrogation statement
+
+       Therefore there is no "different motive"
+       or "contradiction" pattern revealing the culprit.
+       ================================================= */
+
+    const culprit=
+        (
+            number*17+
+            number*number*7+
+            13
+        )%5;
+
+
+    return{
+        number,
+        crime,
+        location,
+        victim,
+        scenes,
+        suspects,
+        culprit
+    };
+
+}
+
+
+/* =====================================================
+   CASE FILES
+===================================================== */
+
+function renderCases(){
+
+    const grid=
+        document.getElementById("caseGrid");
+
+    grid.innerHTML="";
+
+
+    for(let i=1;i<=50;i++){
+
+        const button=
+            document.createElement("button");
+
+        button.className="case-button";
+
+        button.textContent=
+            "CASE "+
+            String(i).padStart(2,"0");
+
+
+        if(i>saveData.unlocked){
+
+            button.disabled=true;
+
+            button.classList.add("locked");
+
+        }else{
+
+            button.onclick=function(){
+
+                openCase(i);
+
+            };
+
+        }
+
+        grid.appendChild(button);
+
+    }
+
+
+    document.getElementById(
+        "progressText"
+    ).textContent=
+        "Cases solved: "+
+        saveData.solved.length+
+        " / 50";
+
+}
+
+
+/* =====================================================
+   OPEN CASE
+===================================================== */
+
+function openCase(number){
+
+    stopNarration();
+
+    currentCase=number;
+
+    currentData=
+        createCase(number);
+
+    evidenceFound=[];
+
+    saveData.current=number;
+
+    localStorage.setItem(
+        "detectiveSave",
+        JSON.stringify(saveData)
+    );
+
+
+    document.getElementById("home")
+        .classList.add("hidden");
+
+    document.getElementById("game")
+        .classList.remove("hidden");
+
+    document.getElementById("investigation")
+        .classList.add("hidden");
+
+
+    document.getElementById("caseTitle")
+        .textContent=
+        "CASE "+
+        String(number).padStart(2,"0")+
+        " — "+
+        currentData.crime;
+
+
+    document.getElementById("crime")
+        .textContent=
+        currentData.crime;
+
+
+    document.getElementById("victim")
+        .textContent=
+        currentData.victim;
+
+
+    document.getElementById("location")
+        .textContent=
+        currentData.location;
+
+
+    document.getElementById("story")
+        .textContent=
+        "Watch the entire crime-scene sequence. The culprit is hidden. Use the timeline and evidence to solve the case.";
+
+
+    const video=
+        document.getElementById("video");
+
+
+    video.classList.remove("playing");
+
+
+    if(
+        currentData.crime==="Theft" ||
+        currentData.crime==="Kidnapping" ||
+        currentData.crime==="Diamond Theft"
+    ){
+
+        video.classList.add("bw");
+
+    }else{
+
+        video.classList.remove("bw");
+
+    }
+
+
+    document.getElementById("caption")
+        .textContent=
+        "PRESS PLAY TO BEGIN";
+
+
+    document.getElementById("playButton")
+        .disabled=false;
+
+
+    document.getElementById("playButton")
+        .textContent=
+        "▶ PLAY FOOTAGE";
+
+
+    document.getElementById("sceneMessage")
+        .textContent=
+        "Watch the footage first.";
+
+
+    document.getElementById("notebook")
+        .innerHTML=
+        "No evidence collected.";
+
+
+    document.getElementById("result")
+        .innerHTML="";
+
+
+    document.getElementById("voiceStatus")
+        .textContent=
+        "🔊 Ready";
+
+
+    createSuspects();
+
+    createAccusations();
+
+}
+
+
+/* =====================================================
+   SPEECH
+===================================================== */
+
+function speakSentence(text,onFinished){
+
+    if(muted){
+
+        if(onFinished){
+            onFinished();
+        }
+
+        return;
+
+    }
+
+
+    if(
+        !("speechSynthesis" in window)
+    ){
+
+        document.getElementById(
+            "voiceStatus"
+        ).textContent=
+        "Your browser does not support speech.";
+
+        if(onFinished){
+            onFinished();
+        }
+
+        return;
+
+    }
+
+
+    const utterance=
+        new SpeechSynthesisUtterance(text);
+
+
+    utterance.rate=.88;
+    utterance.pitch=.95;
+    utterance.volume=1;
+
+
+    utterance.onstart=function(){
+
+        document.getElementById(
+            "voiceStatus"
+        ).textContent=
+        "🔊 Speaking...";
+
+    };
+
+
+    utterance.onend=function(){
+
+        if(onFinished){
+            onFinished();
+        }
+
+    };
+
+
+    utterance.onerror=function(){
+
+        if(onFinished){
+            onFinished();
+        }
+
+    };
+
+
+    window.speechSynthesis.speak(
+        utterance
+    );
+
+}
+
+
+/* =====================================================
+   PLAY VIDEO
+===================================================== */
+
+function playVideo(){
+
+    stopNarration();
+
+    narrationRunning=true;
+
+    narrationIndex=0;
+
+
+    const video=
+        document.getElementById("video");
+
+
+    video.classList.remove("playing");
+
+    void video.offsetWidth;
+
+    video.classList.add("playing");
+
+
+    document.getElementById(
+        "playButton"
+    ).disabled=true;
+
+
+    document.getElementById(
+        "playButton"
+    ).textContent=
+        "▶ PLAYING...";
+
+
+    playNextNarration();
+
+}
+
+
+/* =====================================================
+   PLAY NARRATION ONE SENTENCE AT A TIME
+===================================================== */
+
+function playNextNarration(){
+
+    if(!narrationRunning){
+        return;
+    }
+
+
+    if(
+        narrationIndex>=
+        currentData.scenes.length
+    ){
+
+        narrationRunning=false;
+
+
+        document.getElementById(
+            "caption"
+        ).textContent=
+        "FOOTAGE COMPLETE";
+
+
+        document.getElementById(
+            "playButton"
+        ).disabled=false;
+
+
+        document.getElementById(
+            "playButton"
+        ).textContent=
+        "▶ PLAY AGAIN";
+
+
+        document.getElementById(
+            "investigation"
+        ).classList.remove("hidden");
+
+
+        document.getElementById(
+            "voiceStatus"
+        ).textContent=
+        "✓ Complete narration finished";
+
+
+        return;
+
+    }
+
+
+    const sentence=
+        currentData.scenes[
+            narrationIndex
+        ];
+
+
+    document.getElementById(
+        "caption"
+    ).textContent=
+        sentence;
+
+
+    speakSentence(
+        sentence,
+        function(){
+
+            if(!narrationRunning){
+                return;
+            }
+
+
+            narrationIndex++;
+
+
+            setTimeout(
+                playNextNarration,
+                350
+            );
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   REPLAY
+===================================================== */
+
+function replayVideo(){
+
+    stopNarration();
+
+
+    document.getElementById(
+        "investigation"
+    ).classList.add("hidden");
+
+
+    document.getElementById(
+        "caption"
+    ).textContent=
+    "REPLAYING FOOTAGE...";
+
+
+    setTimeout(
+        playVideo,
+        100
+    );
+
+}
+
+
+/* =====================================================
+   SKIP VIDEO
+===================================================== */
+
+function skipVideo(){
+
+    stopNarration();
+
+
+    const video=
+        document.getElementById("video");
+
+
+    video.classList.remove("playing");
+
+
+    document.getElementById(
+        "caption"
+    ).textContent=
+    "FOOTAGE SKIPPED";
+
+
+    document.getElementById(
+        "playButton"
+    ).disabled=false;
+
+
+    document.getElementById(
+        "playButton"
+    ).textContent=
+    "▶ PLAY FOOTAGE";
+
+
+    document.getElementById(
+        "investigation"
+    ).classList.remove("hidden");
+
+
+    document.getElementById(
+        "voiceStatus"
+    ).textContent=
+    "⏭ Video skipped — investigation unlocked";
+
+}
+
+
+/* =====================================================
+   STOP
+===================================================== */
+
+function stopNarration(){
+
+    narrationRunning=false;
+
+
+    if(
+        "speechSynthesis" in window
+    ){
+
+        window.speechSynthesis.cancel();
+
+    }
+
+
+    const button=
+        document.getElementById("playButton");
+
+
+    if(button){
+
+        button.disabled=false;
+
+        button.textContent=
+        "▶ PLAY FOOTAGE";
+
+    }
+
+}
+
+
+/* =====================================================
+   MUTE
+===================================================== */
+
+function toggleMute(){
+
+    muted=!muted;
+
+
+    const button=
+        document.getElementById("muteButton");
+
+
+    if(muted){
+
+        stopNarration();
+
+        button.textContent=
+        "🔇 SOUND OFF";
+
+        document.getElementById(
+            "voiceStatus"
+        ).textContent=
+        "🔇 Sound muted";
+
+    }else{
+
+        button.textContent=
+        "🔊 SOUND ON";
+
+        document.getElementById(
+            "voiceStatus"
+        ).textContent=
+        "🔊 Sound enabled";
+
+    }
+
+}
+
+
+/* =====================================================
+   AVATARS
+===================================================== */
+
+function avatar(number){
+
+    const backgrounds=[
+        "#526273",
+        "#695047",
+        "#455b50",
+        "#554b6d",
+        "#665b43"
+    ];
+
+
+    return`
+
+    <div class="avatar"
+    style="background:${backgrounds[number%5]}">
+
+        <div class="avatarHair"></div>
+
+        <div class="avatarHead"></div>
+
+        <div class="avatarBody"></div>
+
+    </div>
+
+    `;
+
+}
+
+
+/* =====================================================
+   SUSPECTS
+===================================================== */
+
+function createSuspects(){
+
+    const box=
+        document.getElementById("suspects");
+
+
+    box.innerHTML="";
+
+
+    currentData.suspects.forEach(
+        function(s,index){
+
+            const div=
+                document.createElement("div");
+
+
+            div.className="suspect";
+
+
+            div.innerHTML=`
+
+            <div class="suspectTop">
+
+                ${avatar(index)}
+
+                <div>
+
+                    <h3>${s.name}</h3>
+
+                    <div class="small">
+                        ${s.job}
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <p class="small">
+
+                <b>Motive:</b>
+                ${s.motive}
+
+            </p>
+
+
+            <p class="small">
+
+                <b>Alibi:</b>
+                ${s.alibi}
+
+            </p>
+
+
+            <button onclick="interrogate(${index})">
+
+                💬 INTERROGATE
+
+            </button>
+
+            `;
+
+
+            box.appendChild(div);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   INTERROGATION
+
+   Notice:
+   There is NO "contradiction" detection.
+===================================================== */
+
+function interrogate(index){
+
+    const suspect=
+        currentData.suspects[index];
+
+
+    const text=
+        suspect.statement;
+
+
+    document.getElementById(
+        "interrogation"
+    ).innerHTML=
+
+        "<b>"+
+        suspect.name+
+        "</b><br><br>"+
+        text;
+
+
+    speakSentence(
+        suspect.name+
+        " says: "+
+        text
+    );
+
+}
+
+
+/* =====================================================
+   INVESTIGATE EVIDENCE
+===================================================== */
+
+function inspect(number){
+
+    if(
+        evidenceFound.includes(number)
+    ){
+
+        document.getElementById(
+            "sceneMessage"
+        ).textContent=
+        "You already investigated this location.";
+
+        return;
+
+    }
+
+
+    evidenceFound.push(number);
+
+
+    const clue=
+        evidence[
+            (number+currentCase)
+            %evidence.length
+        ];
+
+
+    document.getElementById(
+        "sceneMessage"
+    ).textContent=
+        "🔎 "+clue;
+
+
+    const notebook=
+        document.getElementById("notebook");
+
+
+    if(
+        notebook.textContent.trim()
+        ===
+        "No evidence collected."
+    ){
+
+        notebook.innerHTML="";
+
+    }
+
+
+    const item=
+        document.createElement("div");
+
+
+    item.className="evidence";
+
+
+    item.textContent=
+        "🔎 "+clue;
+
+
+    notebook.appendChild(item);
+
+
+    speakSentence(clue);
+
+}
+
+
+/* =====================================================
+   ACCUSATIONS
+===================================================== */
+
+function createAccusations(){
+
+    const box=
+        document.getElementById("accusations");
+
+
+    box.innerHTML="";
+
+
+    currentData.suspects.forEach(
+        function(s,index){
+
+            const button=
+                document.createElement("button");
+
+
+            button.textContent=
+                "Accuse "+s.name;
+
+
+            button.onclick=function(){
+
+                accuse(index);
+
+            };
+
+
+            box.appendChild(button);
+
+        }
+    );
+
+}
+
+
+/* =====================================================
+   ACCUSE
+===================================================== */
+
+function accuse(index){
+
+    const result=
+        document.getElementById("result");
+
+
+    const suspect=
+        currentData.suspects[index];
+
+
+    if(
+        index===
+        currentData.culprit
+    ){
+
+        if(
+            !saveData.solved.includes(
+                currentCase
+            )
+        ){
+
+            saveData.solved.push(
+                currentCase
+            );
+
+        }
+
+
+        if(currentCase<50){
+
+            saveData.unlocked=
+                Math.max(
+                    saveData.unlocked,
+                    currentCase+1
+                );
+
+        }
+
+
+        localStorage.setItem(
+            "detectiveSave",
+            JSON.stringify(saveData)
+        );
+
+
+        result.innerHTML=`
+
+        <div class="success">
+
+            <h3>✅ CASE SOLVED!</h3>
+
+            <p>
+                Excellent detective work!
+            </p>
+
+            <p>
+                You correctly identified
+                <b>${suspect.name}</b>.
+            </p>
+
+            ${
+                currentCase<50
+
+                ?
+
+                `<button
+                class="gold"
+                onclick="nextCase()">
+
+                ➡ NEXT CASE
+
+                </button>`
+
+                :
+
+                `<h2>
+                🏆 ALL 50 CASES SOLVED!
+                </h2>`
+            }
+
+        </div>
+
+        `;
+
+
+        speakSentence(
+            "Case solved. Excellent detective work. You correctly identified "+
+            suspect.name+
+            "."
+        );
+
+
+        renderCases();
+
+
+    }else{
+
+
+        result.innerHTML=`
+
+        <div class="failure">
+
+            <h3>
+                ❌ WRONG ACCUSATION
+            </h3>
+
+            <p>
+                ${suspect.name}
+                is not the culprit.
+            </p>
+
+            <p>
+                Review the footage,
+                evidence, alibis and
+                interrogation statements.
+            </p>
+
+        </div>
+
+        `;
+
+
+        speakSentence(
+            "Wrong accusation. Review the evidence and try again."
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   NEXT CASE
+===================================================== */
+
+function nextCase(){
+
+    if(currentCase<50){
+
+        openCase(
+            currentCase+1
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+function goHome(){
+
+    stopNarration();
+
+
+    document.getElementById("game")
+        .classList.add("hidden");
+
+
+    document.getElementById("home")
+        .classList.remove("hidden");
+
+
+    renderCases();
+
+}
+
+
+/* =====================================================
+   CONTINUE
+===================================================== */
+
+function continueGame(){
+
+    openCase(
+        Math.min(
+            saveData.current,
+            saveData.unlocked
+        )
+    );
+
+}
+
+
+/* =====================================================
+   RESET
+===================================================== */
+
+function resetGame(){
+
+    if(
+        !confirm(
+            "Erase all detective progress?"
+        )
+    ){
+
+        return;
+
+    }
+
+
+    saveData={
+        unlocked:1,
+        current:1,
+        solved:[]
+    };
+
+
+    localStorage.setItem(
+        "detectiveSave",
+        JSON.stringify(saveData)
+    );
+
+
+    renderCases();
+
+}
+
+
+/* =====================================================
+   START GAME
+===================================================== */
+
+renderCases();
+
+</script>
+
+</body>
+</html>
